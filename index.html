@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💜</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Poppins', Arial, sans-serif;
+  background: linear-gradient(135deg, #c77dff, #ffafcc);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  bottom: -50px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+}
+
+.card {
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(12px);
+  padding: 30px;
+  border-radius: 24px;
+  width: 90%;
+  max-width: 340px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  z-index: 10;
+}
+
+h1 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+button {
+  font-size: 16px;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yes {
+  background: linear-gradient(135deg, #ff4d8d, #ff85a1);
+  color: white;
+}
+
+#no {
+  background: #6a4c93;
+  color: white;
+  position: fixed;
+}
+
+.tap-hint {
+  font-size: 12px;
+  opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Romantic background music -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_6e7c1c2c7a.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Hey Cutie Maanya 💜</h1>
+  <p>
+    From my heart to this little universe on your screen…<br>
+    Will you be my Valentine? 🌸✨
+  </p>
+
+  <button id="yes" onclick="sayYes()">Yes 💖</button>
+  <button id="no">No 😅</button>
+
+  <div class="tap-hint">(Tap anywhere for music 🎶)</div>
+</div>
+
+<script>
+/* Play music on first tap (mobile-safe) */
+document.body.addEventListener('click', () => {
+  document.getElementById("bgMusic").play().catch(()=>{});
+}, { once: true });
+
+/* Impossible NO button */
+const noBtn = document.getElementById("no");
+function moveNo() {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+/* YES response */
+function sayYes() {
+  document.body.innerHTML = `
+    <div style="
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      background:linear-gradient(135deg,#c77dff,#ffafcc);
+      color:white;
+      font-family:Poppins,Arial;
+      text-align:center;
+      padding:20px;">
+      <h1>YAYYYY 💘🎉</h1>
+      <p style="font-size:18px; max-width:300px;">
+        You just made my heart very, very happy 🥹💜  
+        Happy Valentine’s, Cutie Maanya 🌸
+      </p>
+    </div>
+  `;
+}
+
+/* Floating hearts generator */
+const hearts = ["💜","💖","💗","💞","✨","🌸"];
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (16 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}, 300);
+</script>
+
+</body>
+</html> 
